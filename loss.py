@@ -13,8 +13,8 @@ class AdversarialLoss(nn.Module):
         """
         super(AdversarialLoss, self).__init__()
         self.type = type
-        self.register_buffer('real_label', torch.tensor(target_real_label))     # 0322 真实标签为1
-        self.register_buffer('fake_label', torch.tensor(target_fake_label))     # 0322 虚假标签为0
+        self.register_buffer('real_label', torch.tensor(target_real_label))    
+        self.register_buffer('fake_label', torch.tensor(target_fake_label))     
 
         if type == 'nsgan':
             self.criterion = nn.BCELoss()
@@ -23,7 +23,7 @@ class AdversarialLoss(nn.Module):
         elif type == 'hinge':
             self.criterion = nn.ReLU()
 
-    def __call__(self, outputs, is_real, is_disc=None):         # 0322 is_disc是否为判别器损失
+    def __call__(self, outputs, is_real, is_disc=None):       
         if self.type == 'hinge':
             if is_disc:
                 if is_real:
