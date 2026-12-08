@@ -153,9 +153,6 @@ class SegHead(nn.Module):
 
 
 class MLPLayer(nn.Module):
-    """
-    Linear Embedding
-    """
     def __init__(self, input_dim=2048, embed_dim=768):
         super().__init__()
         self.proj = nn.Linear(input_dim, embed_dim)
