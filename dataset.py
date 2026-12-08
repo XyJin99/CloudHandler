@@ -85,7 +85,6 @@ def data_augmentation(cloud, mask, gt, flip_h=True, mir=True, rot=True):
 
 
 class TrainDataset(data.Dataset):
-    """ random select ref frames and resize frames """
     def __init__(self, args: dict, debug=False):
         self.args = args
         self.num_local_frames = args['num_local']
